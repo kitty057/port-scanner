@@ -19,17 +19,21 @@ typedef float f32;
 typedef double f64;
 
 i32 main(int argc,char **argv){
+    // compiled with `gcc -static -Wall -Wextra -O3 tsc.c -o tsc`
     char *ip = "";
     i32 port = 0;
-    i32 ports[16384] = {1, 2};
+    i32 ports[3] = {1, 2};
     i32 sock = 1;
     bool portarg = false;
     bool portrangearg = false;
     for (i32 i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--ip") == 0 && i + 1 < argc) {
+        if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "--h") == 0 || strcmp(argv[i], "help") == 0 || strcmp(argv[i], "h") == 0) {
+            printf("%s --ip/ip: sets the IP you want to scan.\n%s --port/-p/port/p: sets the port you want to scan.\n%s --port-range/-pr/portrange/pr: sets the range if ports you want to scan. id est: `%s --ip 192.168.0.1 --port-range 1 65536` scans all ports to see if they're open on 192.168.0.1 through ports 1 and 65,536 locally.\n", argv[0], argv[0], argv[0], argv[0]);
+        }
+        if (strcmp(argv[i], "--ip") == 0 && i + 1 < argc || strcmp(argv[i], "ip") == 0 && i + 1 < argc) {
             ip = argv[i+1];
         }
-        if (strcmp(argv[i], "--port") == 0 && i + 1 < argc) {
+        if (strcmp(argv[i], "--port") == 0 && i + 1 < argc || strcmp(argv[i], "port") == 0 && i + 1 < argc || strcmp(argv[i], "p") == 0 && i + 1 < argc || strcmp(argv[i], "-p") == 0 && i + 1 < argc) {
             if (portrangearg) {
                 printf("don't use --port-range with --port.\n");
                 exit(255);
@@ -37,7 +41,7 @@ i32 main(int argc,char **argv){
             port = strtol(argv[i+1], NULL, 0);
             portarg = true;
         }
-        if (strcmp(argv[i], "--port-range") == 0 && i + 2 < argc) {
+        if (strcmp(argv[i], "--port-range") == 0 && i + 2 < argc || strcmp(argv[i], "portrange") == 0 && i + 2 < argc || strcmp(argv[i], "-pr") == 0 && i + 2 < argc || strcmp(argv[i], "pr") == 0 && i + 2 < argc) {
             if (portarg) {
                 printf("don't use --port-range with --port.\n");
                 exit(255);
